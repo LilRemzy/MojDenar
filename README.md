@@ -13,12 +13,6 @@ Aplikacija je izdelana v jeziku **Java** v okolju **Android Studio** kot zaklju�
 - Statistika porabe po kategorijah
 - Deljenje poročila prek e-pošte ali SMS (implicitni intent)
 
-## Zaslonske slike
-
-| Pregled | Nov izdatek | Statistika |
-|---|---|---|
-| ![Pregled](screenshots/pregled.png) | ![Nov izdatek](screenshots/vnos.png) | ![Statistika](screenshots/statistika.png) |
-
 ## Namestitev
 
 1. Prenesite datoteko `MojDenar.apk` (mapa `apk/` ali zavihek Releases).
