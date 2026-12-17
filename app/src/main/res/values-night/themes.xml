@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MojDenar" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#149186</item>
+        <item name="colorPrimaryVariant">@color/primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#2DD4BF</item>
+    </style>
+</resources>

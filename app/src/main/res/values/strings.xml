@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">MojDenar</string>
+    <string name="app_subtitle">Sledilnik izdatkov in ciljev</string>
+
+    <!-- Drawer Menu -->
+    <string name="nav_home">Domov</string>
+    <string name="nav_expenses">Izdatki</string>
+    <string name="nav_goals">Cilji varčevanja</string>
+    <string name="nav_stats">Statistika</string>
+    <string name="nav_favorites">Priljubljeni</string>
+    <string name="nav_settings">Nastavitve</string>
+    <string name="nav_share">Deli aplikacijo</string>
+    <string name="nav_about">O aplikaciji</string>
+
+    <!-- Tabs -->
+    <string name="tab_expenses">Izdatki</string>
+    <string name="tab_goals">Cilji</string>
+    <string name="tab_stats">Statistika</string>
+
+    <!-- ExpensesFragment UI -->
+    <string name="budget_title">Mesečni proračun</string>
+    <string name="spent">Porabljeno:</string>
+    <string name="budget">Proračun:</string>
+    <string name="remaining">Ostanek:</string>
+    <string name="budget_exceeded">Opozorilo: Presegli ste mesečni proračun!</string>
+    <string name="no_expenses">Ni izdatkov</string>
+    <string name="category_icon_desc">Ikona kategorije</string>
+
+    <!-- FAB and messages -->
+    <string name="fab_clicked">Dodajanje novega izdatka bo na voljo kmalu!</string>
+    <string name="drawer_open">Odpri navigacijski predal</string>
+    <string name="drawer_close">Zapri navigacijski predal</string>
+    <string name="currency_symbol">€</string>
+    <string name="share_app_text">Preizkusi aplikacijo MojDenar za sledenje izdatkov!</string>
+    <string name="about_app_text">MojDenar v1.0 - Aplikacija za upravljanje z osebnimi financami.</string>
+
+    <!-- Expense categories -->
+    <string-array name="categories">
+        <item>Hrana</item>
+        <item>Prevoz</item>
+        <item>Zabava</item>
+        <item>Računi</item>
+        <item>Drugo</item>
+    </string-array>
+</resources>
