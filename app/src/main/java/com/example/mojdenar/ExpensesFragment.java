@@ -1,5 +1,6 @@
 package com.example.mojdenar;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,6 +41,11 @@ public class ExpensesFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         adapter = new ExpenseAdapter();
+        adapter.setOnExpenseClickListener(expense -> {
+            Intent intent = new Intent(requireContext(), AddEditExpenseActivity.class);
+            intent.putExtra(AddEditExpenseActivity.EXTRA_EXPENSE_ID, expense.getId());
+            startActivity(intent);
+        });
         setupRecyclerView();
 
         binding.btnToggleView.setOnClickListener(v -> toggleViewMode());

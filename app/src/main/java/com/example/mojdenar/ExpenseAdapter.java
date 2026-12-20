@@ -19,8 +19,17 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
     public static final int VIEW_TYPE_LIST = 0;
     public static final int VIEW_TYPE_GRID = 1;
 
+    public interface OnExpenseClickListener {
+        void onExpenseClick(Expense expense);
+    }
+
     private List<Expense> expenses = new ArrayList<>();
     private int currentViewType = VIEW_TYPE_LIST;
+    private OnExpenseClickListener listener;
+
+    public void setOnExpenseClickListener(OnExpenseClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setExpenses(List<Expense> expenses) {
         this.expenses = (expenses != null) ? expenses : new ArrayList<>();
@@ -55,6 +64,11 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ExpenseV
     public void onBindViewHolder(@NonNull ExpenseViewHolder holder, int position) {
         Expense expense = expenses.get(position);
         holder.bind(expense);
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onExpenseClick(expense);
+            }
+        });
     }
 
     @Override

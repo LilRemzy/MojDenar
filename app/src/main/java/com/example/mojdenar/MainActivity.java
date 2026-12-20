@@ -97,9 +97,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // FloatingActionButton click listener
-        binding.contentMain.fab.setOnClickListener(v ->
-                Snackbar.make(binding.getRoot(), R.string.fab_clicked, Snackbar.LENGTH_LONG).show()
-        );
+        // FloatingActionButton click listener (opens AddEditExpenseActivity)
+        binding.contentMain.fab.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AddEditExpenseActivity.class);
+            startActivity(intent);
+        });
     }
 }

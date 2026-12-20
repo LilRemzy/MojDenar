@@ -27,12 +27,30 @@
     <string name="category_icon_desc">Ikona kategorije</string>
 
     <!-- FAB and messages -->
-    <string name="fab_clicked">Dodajanje novega izdatka bo na voljo kmalu!</string>
+    <string name="fab_clicked">Dodajanje novega izdatka</string>
     <string name="drawer_open">Odpri navigacijski predal</string>
     <string name="drawer_close">Zapri navigacijski predal</string>
     <string name="currency_symbol">€</string>
     <string name="share_app_text">Preizkusi aplikacijo MojDenar za sledenje izdatkov!</string>
     <string name="about_app_text">MojDenar v1.0 - Aplikacija za upravljanje z osebnimi financami.</string>
+
+    <!-- Add / Edit Expense -->
+    <string name="title_add_expense">Dodaj izdatek</string>
+    <string name="title_edit_expense">Uredi izdatek</string>
+    <string name="label_amount">Znesek (€)</string>
+    <string name="label_category">Kategorija</string>
+    <string name="label_date">Datum</string>
+    <string name="label_note">Opomba</string>
+    <string name="label_place">Kraj / Trgovina</string>
+    <string name="label_payment_method">Način plačila</string>
+    <string name="payment_cash">Gotovina</string>
+    <string name="payment_card">Kartica</string>
+    <string name="label_favorite">Priljubljen izdatek</string>
+    <string name="btn_save">Shrani izdatek</string>
+    <string name="error_amount">Vnesite veljaven znesek (večji od 0)!</string>
+    <string name="error_date">Izberite datum izdatka!</string>
+    <string name="expense_saved">Izdatek uspešno shranjen</string>
+    <string name="expense_updated">Izdatek uspešno posodobljen</string>
 
     <!-- Expense categories -->
     <string-array name="categories">
