@@ -2,21 +2,27 @@ package com.example.mojdenar;
 
 import java.util.UUID;
 
+/**
+ * Podatkovni model za posamezen izdatek.
+ * Vsebuje identifikator (UUID), znesek, kategorijo, datum, uro, opombo, kraj, način plačila in priljubljenost.
+ */
 public class Expense {
-    private String id;
-    private double amount;
-    private String category;
-    private String date;
-    private String time;
-    private String note;
-    private String place;
-    private String paymentMethod;
-    private boolean favorite;
+    private String id;              // Unikaten identifikator izdatka
+    private double amount;          // Znesek v evrih ali izbrani valuti
+    private String category;        // Kategorija izdatka (npr. Hrana, Prevoz, Zabava)
+    private String date;            // Datum izdatka v obliki "dd. MM. yyyy"
+    private String time;            // Ura izdatka v obliki "HH:mm"
+    private String note;            // Kratka opomba ali opis
+    private String place;           // Lokacija ali trgovina (neobvezno)
+    private String paymentMethod;   // Način plačila ("Gotovina" ali "Kartica")
+    private boolean favorite;       // Zastavica za priljubljen izdatek
 
+    // Prazen konstruktor ustvari unikaten UUID za nov izdatek
     public Expense() {
         this.id = UUID.randomUUID().toString();
     }
 
+    // Konstruktor s polnimi podatki
     public Expense(String id, double amount, String category, String date, String time, String note, String place, String paymentMethod, boolean favorite) {
         this.id = (id != null && !id.isEmpty()) ? id : UUID.randomUUID().toString();
         this.amount = amount;
@@ -29,6 +35,7 @@ public class Expense {
         this.favorite = favorite;
     }
 
+    // Getter in Setter metode za dostop do zasebnih polj
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

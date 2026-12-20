@@ -24,15 +24,105 @@
     <string name="remaining">Ostanek:</string>
     <string name="budget_exceeded">Opozorilo: Presegli ste mesečni proračun!</string>
     <string name="no_expenses">Ni izdatkov</string>
+    <string name="no_data">Ni podatkov</string>
     <string name="category_icon_desc">Ikona kategorije</string>
+    <string name="carousel_title">Najvišji izdatki</string>
 
     <!-- FAB and messages -->
-    <string name="fab_clicked">Dodajanje novega izdatka bo na voljo kmalu!</string>
+    <string name="fab_clicked">Dodajanje novega izdatka</string>
     <string name="drawer_open">Odpri navigacijski predal</string>
     <string name="drawer_close">Zapri navigacijski predal</string>
     <string name="currency_symbol">€</string>
     <string name="share_app_text">Preizkusi aplikacijo MojDenar za sledenje izdatkov!</string>
     <string name="about_app_text">MojDenar v1.0 - Aplikacija za upravljanje z osebnimi financami.</string>
+    <string name="author_info">Avtor: Rene Remškar\nPredmet: Mobilne aplikacije\nRazličica: 1.0</string>
+    <string name="github_url">https://github.com</string>
+
+    <!-- Add / Edit Expense -->
+    <string name="title_add_expense">Dodaj izdatek</string>
+    <string name="title_edit_expense">Uredi izdatek</string>
+    <string name="title_detail">Podrobnosti izdatka</string>
+    <string name="title_settings">Nastavitve</string>
+    <string name="title_about">O aplikaciji</string>
+    <string name="label_amount">Znesek (€)</string>
+    <string name="label_category">Kategorija</string>
+    <string name="label_date">Datum</string>
+    <string name="label_time">Ura</string>
+    <string name="label_note">Opomba</string>
+    <string name="label_place">Kraj / Trgovina</string>
+    <string name="label_payment_method">Način plačila</string>
+    <string name="payment_cash">Gotovina</string>
+    <string name="payment_card">Kartica</string>
+    <string name="label_favorite">Priljubljen izdatek</string>
+    <string name="btn_save">Shrani izdatek</string>
+    <string name="error_amount">Vnesite veljaven znesek (večji od 0)!</string>
+    <string name="error_date">Izberite datum izdatka!</string>
+    <string name="error_future_date">Datum ne sme biti v prihodnosti!</string>
+    <string name="expense_saved">Izdatek uspešno shranjen</string>
+    <string name="expense_updated">Izdatek uspešno posodobljen</string>
+    <string name="expense_deleted">Izdatek izbrisan</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_confirm_title">Potrditev vnosa</string>
+    <string name="dialog_confirm_msg">Ali želite shraniti vnesene podatke?</string>
+    <string name="dialog_delete_title">Izbris</string>
+    <string name="dialog_delete_expense_msg">Ali ste prepričani, da želite izbrisati ta izdatek?</string>
+    <string name="dialog_delete_goal_msg">Ali ste prepričani, da želite izbrisati ta cilj?</string>
+    <string name="btn_confirm">POTRDI</string>
+    <string name="btn_cancel">PREKLIČI</string>
+    <string name="btn_delete">IZBRIŠI</string>
+    <string name="payment_selected_cash">Izbran način plačila: Gotovina</string>
+    <string name="payment_selected_card">Izbran način plačila: Kartica</string>
+
+    <!-- DetailActivity -->
+    <string name="btn_open_location">Odpri lokacijo na zemljevidu</string>
+    <string name="btn_home">Domov</string>
+    <string name="error_no_location_app">Na napravi ni aplikacije za prikaz zemljevida.</string>
+    <string name="toast_first_item">Dosegli ste začetek seznama</string>
+    <string name="toast_last_item">Dosegli ste konec seznama</string>
+    <string name="toast_copied">Opomba je kopirana v odložišče</string>
+
+    <!-- GoalsFragment -->
+    <string name="btn_add_goal">Dodaj nov cilj</string>
+    <string name="btn_add_deposit">Dodaj vplačilo</string>
+    <string name="label_goal_name">Ime cilja</string>
+    <string name="label_target_amount">Ciljni znesek (€)</string>
+    <string name="label_deadline">Rok</string>
+    <string name="error_goal_name">Vnesite ime cilja!</string>
+    <string name="error_deposit_amount">Vnesite veljaven znesek vplačila!</string>
+    <string name="deposit_added">Vplačilo uspešno dodano</string>
+    <string name="goal_saved">Cilj uspešno shranjen</string>
+    <string name="goal_deleted">Cilj izbrisan</string>
+
+    <!-- StatsFragment -->
+    <string name="btn_share_report">Deli poročilo</string>
+    <string name="btn_github">Odpri GitHub</string>
+    <string name="stats_monthly_total">Skupna poraba tega meseca</string>
+    <string name="stats_by_category">Poraba po kategorijah</string>
+
+    <!-- Menus -->
+    <string name="menu_search">Išči</string>
+    <string name="menu_add">Dodaj</string>
+    <string name="menu_sort">Razvrsti</string>
+    <string name="menu_sort_date_desc">Po datumu (padajoče)</string>
+    <string name="menu_sort_date_asc">Po datumu (naraščajoče)</string>
+    <string name="menu_sort_amount_desc">Po znesku (padajoče)</string>
+    <string name="menu_sort_amount_asc">Po znesku (naraščajoče)</string>
+    <string name="menu_sort_category">Po kategoriji</string>
+    <string name="menu_filter">Filtriraj</string>
+    <string name="menu_filter_all">Vsi izdatki</string>
+    <string name="menu_filter_fav">Samo priljubljeni</string>
+    <string name="menu_view_mode">Prikaz (Seznam/Mreža)</string>
+    <string name="menu_edit">Uredi</string>
+    <string name="menu_share">Deli</string>
+    <string name="menu_copy">Kopiraj opombo</string>
+
+    <!-- Settings -->
+    <string name="setting_theme">Tema aplikacije</string>
+    <string name="setting_font_size">Velikost pisave</string>
+    <string name="setting_default_view">Privzeti prikaz</string>
+    <string name="setting_currency">Valuta</string>
+    <string name="setting_budget">Mesečni proračun (€)</string>
 
     <!-- Expense categories -->
     <string-array name="categories">

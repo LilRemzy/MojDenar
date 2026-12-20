@@ -6,10 +6,13 @@ import android.os.Bundle;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ShareCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.example.mojdenar.databinding.ActivityMainBinding;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayoutMediator;
 
 public class MainActivity extends AppCompatActivity {
@@ -21,6 +24,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.drawerLayout, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            binding.contentMain.appBarLayout.setPadding(0, systemBars.top, 0, 0);
+            return insets;
+        });
 
         // Initialize repository (populates initial data on first run)
         DataRepository.getInstance(this);
@@ -68,16 +77,17 @@ public class MainActivity extends AppCompatActivity {
             } else if (itemId == R.id.nav_stats) {
                 binding.contentMain.viewPager.setCurrentItem(2, true);
             } else if (itemId == R.id.nav_favorites) {
-                Snackbar.make(binding.getRoot(), getString(R.string.nav_favorites), Snackbar.LENGTH_SHORT).show();
+                binding.contentMain.viewPager.setCurrentItem(0, true);
             } else if (itemId == R.id.nav_settings) {
-                Snackbar.make(binding.getRoot(), getString(R.string.nav_settings), Snackbar.LENGTH_SHORT).show();
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class));
             } else if (itemId == R.id.nav_share) {
-                Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text));
-                startActivity(Intent.createChooser(shareIntent, getString(R.string.nav_share)));
+                ShareCompat.IntentBuilder.from(MainActivity.this)
+                        .setType("text/plain")
+                        .setText(getString(R.string.share_app_text) + "\n" + getString(R.string.github_url))
+                        .setChooserTitle(R.string.nav_share)
+                        .startChooser();
             } else if (itemId == R.id.nav_about) {
-                Snackbar.make(binding.getRoot(), getString(R.string.about_app_text), Snackbar.LENGTH_LONG).show();
+                startActivity(new Intent(MainActivity.this, AboutActivity.class));
             }
 
             binding.drawerLayout.closeDrawer(GravityCompat.START);
@@ -97,9 +107,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // FloatingActionButton click listener
-        binding.contentMain.fab.setOnClickListener(v ->
-                Snackbar.make(binding.getRoot(), R.string.fab_clicked, Snackbar.LENGTH_LONG).show()
-        );
+        // FloatingActionButton click listener (opens AddEditExpenseActivity)
+        binding.contentMain.fab.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, AddEditExpenseActivity.class);
+            startActivity(intent);
+        });
     }
 }

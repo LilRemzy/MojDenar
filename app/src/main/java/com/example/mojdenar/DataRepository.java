@@ -18,6 +18,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Singleton razred za trajno shranjevanje izdatkov in ciljev v JSON datoteki z knjižnico Gson.
+ * Datoteki expenses.json in goals.json se nahajata v notranjem pomnilniku aplikacije (getFilesDir()).
+ */
 public class DataRepository {
     private static final String TAG = "DataRepository";
     private static final String EXPENSES_FILE = "expenses.json";
@@ -29,6 +33,7 @@ public class DataRepository {
     private List<Expense> expenses;
     private List<Goal> goals;
 
+    // Zasebni konstruktor: ob prvem zagonu ustvari začetne podatke, sicer naloži obstoječe iz JSON datotek
     private DataRepository(Context context) {
         this.context = context.getApplicationContext();
         this.gson = new Gson();
@@ -37,7 +42,7 @@ public class DataRepository {
 
         SettingsManager settingsManager = SettingsManager.getInstance(this.context);
         if (settingsManager.isFirstRun()) {
-            Log.d(TAG, "Ob prvem zagonu ustvarjam začetne podatke...");
+            Log.d(TAG, "Ob prvem zagonu ustvarjam začetne testne podatke...");
             initDefaultData();
             settingsManager.setFirstRun(false);
         } else {
@@ -46,6 +51,7 @@ public class DataRepository {
         }
     }
 
+    // Enojna instanca (Singleton)
     public static synchronized DataRepository getInstance(Context context) {
         if (instance == null) {
             instance = new DataRepository(context);
@@ -53,6 +59,7 @@ public class DataRepository {
         return instance;
     }
 
+    // Začetni vnos 15 izdatkov in 2 ciljev ob prvem zagonu
     private void initDefaultData() {
         expenses = new ArrayList<>();
         goals = new ArrayList<>();
@@ -112,6 +119,7 @@ public class DataRepository {
         return new ArrayList<>(goals);
     }
 
+    // Nalaganje izdatkov iz expenses.json
     public void loadExpenses() {
         File file = new File(context.getFilesDir(), EXPENSES_FILE);
         if (!file.exists()) {
@@ -128,7 +136,7 @@ public class DataRepository {
                 Log.d(TAG, "Uspešno naloženih " + expenses.size() + " izdatkov iz expenses.json.");
             } else {
                 expenses = new ArrayList<>();
-                Log.d(TAG, "Naložen prazna lista izdatkov.");
+                Log.d(TAG, "Naložena prazna lista izdatkov.");
             }
         } catch (IOException e) {
             Log.e(TAG, "Napaka pri nalaganju izdatkov iz expenses.json", e);
@@ -136,6 +144,7 @@ public class DataRepository {
         }
     }
 
+    // Shranjevanje izdatkov v expenses.json
     public void saveExpenses() {
         File file = new File(context.getFilesDir(), EXPENSES_FILE);
         try (FileWriter writer = new FileWriter(file)) {
@@ -146,12 +155,14 @@ public class DataRepository {
         }
     }
 
+    // Dodajanje novega izdatka
     public void addExpense(Expense expense) {
         expenses.add(expense);
-        Log.d(TAG, "Dodat nov izdatek ID: " + expense.getId());
+        Log.d(TAG, "Dodan nov izdatek ID: " + expense.getId());
         saveExpenses();
     }
 
+    // Posodobitev obstoječega izdatka
     public void updateExpense(Expense expense) {
         for (int i = 0; i < expenses.size(); i++) {
             if (expenses.get(i).getId().equals(expense.getId())) {
@@ -164,6 +175,7 @@ public class DataRepository {
         Log.e(TAG, "Izdatek z ID " + expense.getId() + " ni bil najden za posodobitev.");
     }
 
+    // Izbris izdatka po ID-ju
     public void deleteExpense(String id) {
         for (int i = 0; i < expenses.size(); i++) {
             if (expenses.get(i).getId().equals(id)) {
@@ -176,6 +188,7 @@ public class DataRepository {
         Log.e(TAG, "Izdatek z ID " + id + " ni bil najden za izbris.");
     }
 
+    // Nalaganje ciljev iz goals.json
     public void loadGoals() {
         File file = new File(context.getFilesDir(), GOALS_FILE);
         if (!file.exists()) {
@@ -200,6 +213,7 @@ public class DataRepository {
         }
     }
 
+    // Shranjevanje ciljev v goals.json
     public void saveGoals() {
         File file = new File(context.getFilesDir(), GOALS_FILE);
         try (FileWriter writer = new FileWriter(file)) {
@@ -210,12 +224,14 @@ public class DataRepository {
         }
     }
 
+    // Dodajanje cilja
     public void addGoal(Goal goal) {
         goals.add(goal);
         Log.d(TAG, "Dodan nov cilj ID: " + goal.getId());
         saveGoals();
     }
 
+    // Posodobitev cilja
     public void updateGoal(Goal goal) {
         for (int i = 0; i < goals.size(); i++) {
             if (goals.get(i).getId().equals(goal.getId())) {
@@ -228,6 +244,7 @@ public class DataRepository {
         Log.e(TAG, "Cilj z ID " + goal.getId() + " ni bil najden za posodobitev.");
     }
 
+    // Izbris cilja
     public void deleteGoal(String id) {
         for (int i = 0; i < goals.size(); i++) {
             if (goals.get(i).getId().equals(id)) {
@@ -240,6 +257,7 @@ public class DataRepository {
         Log.e(TAG, "Cilj z ID " + id + " ni bil najden za izbris.");
     }
 
+    // Izračun skupne porabe za tekoči mesec
     public double getTotalSpentThisMonth() {
         double total = 0.0;
         SimpleDateFormat monthYearFormat = new SimpleDateFormat("MM. yyyy", Locale.getDefault());

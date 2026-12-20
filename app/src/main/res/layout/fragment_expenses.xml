@@ -123,6 +123,25 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Carousel section -->
+    <TextView
+        android:id="@+id/tvCarouselHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/carousel_title"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewCarousel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
     <!-- Empty view -->
     <TextView
         android:id="@+id/tvEmpty"
